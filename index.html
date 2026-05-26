@@ -7,7 +7,7 @@ THIS CODE SHOULD NOT BE USED TO DIAGNOSE ANY KIND OF MEDICAL CONDITION.
  
 Authors in chronological order of contribution:
 Tim Riedel
-Author 2
+Alisha Zuberi
  
 Further Information:
 http://cns.utexas.edu/fri
@@ -17,7 +17,7 @@ Timothy Riedel
 triedel@utexas.edu
  
 Brief Description of Goal of Code:
-blah, blah, blah,
+The goal of this code is to create a canvas with a border that draws a rectangle when prompted, as well as my name and an image, and clears the canvas afterward.
  
 Known Issues:
 blah, blah, blah, blah
@@ -38,6 +38,38 @@ https://stackoverflow.com/questions/8211128/multiple-distinct-pages-in-one-html-
 var docMod = document.lastModified; // loads last modified time stamp into docMod variable
 alert("This file last modified " + docMod); // generates alert box with time stamp. If annoying, comment out this entire line.
 console.log("This file last modified " + docMod); // generates message in javaScript console (found in developers tools) with time stamp. 
+	
+function drawImage() { // loads and draws an image onto canvas
+	var canvas = document.getElementById("myCanvas");
+	var ctx = canvas.getContext("2d");
+
+	var img = new Image(); // creates image object so that it can load onto canvas
+	img.onload = function () {
+		ctx.drawImage(img, 50, 50, 200, 150); // determines position of image on drawing
+	};
+	img.src = "https://www.dutchgrown.com/cdn/shop/products/LilyStarGazer.jpg?v=1668676765"
+}
+	function drawRect(){ // draws blue rectangle on canvas
+		var canvas = document.getElementById("myCanvas");
+		var ctx = canvas.getContext("2d"); // creates the drawing object
+		ctx.fillStyle = "blue";
+		ctx.fillRect(50, 50, 150, 100); // determines position of rectangle on canvas
+	}
+
+	function drawName() { // writes my name on canvas
+			var canvas = document.getElementById("myCanvas");
+			var ctx = canvas.getContext("2d"); // creates the drawing object
+			ctx.font = "20px Arial"; // sets font and style for name
+			ctx.fillText("Alisha", 100, 150); // writes the text "Alisha"
+	}
+	function clearCanvas() { // clears everything from canvas
+	var canvas = document.getElementById("myCanvas");
+	var ctx = canvas.getContext("2d");
+
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+		
+		
 </script>
 
 
@@ -69,11 +101,16 @@ console.log("This file last modified " + docMod); // generates message in javaSc
 	
 <div id="content" class="w3-container">
 	<p>Content goes here.</p>
-		
-	<p>The following code has been developed by students and/or researchers of the Freshman Research Initiative DIY Diagnostics Stream at The University of Texas at 		Austin.  This code is shared for demonstration purposes and should not be considered a product -- it is for entertainment purposes only. Any user of this code 			does so at their own risk. Members of the DIY Stream, FRI, and The University of Texas system are not liable for anything related to this code.</p>
- 	
-	<p>THIS CODE SHOULD NOT BE USED TO DIAGNOSE ANY KIND OF MEDICAL CONDITION.</p>
+		<canvas id="myCanvas" width="300" height="300" style="border:1px solid rgb(130, 35, 35);">
 
+		</canvas>
+		<br>
+
+	<button onclick="drawRect()">Draw Rectangle</button> <!-- creates the button "Draw Rectangle"-->
+	<button onclick="drawName()">Draw Name</button> <!-- creates the button "Draw Image"-->
+	<button onclick="drawImage()">Load Image</button> <!-- creates the button "Load Image"-->
+	<button onclick="clearCanvas()">Clear Canvas</button> <!-- creates the button "Clear Canvas"-->
+	
 <footer class="w3-bottom w3-container w3-flat-carrot">
 	<p>DIY!</p>
 </footer>
